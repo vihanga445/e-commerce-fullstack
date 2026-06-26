@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: e-commerce-backend
+
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/ecommerce_db
+
+jwt:
+  secret: 9a4f2c3e5b6a7e8d9c0b1a2f3e4d5c6b7a8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a
+  expiration-ms: 86400000
+  refresh-expiration-ms: 604800000
