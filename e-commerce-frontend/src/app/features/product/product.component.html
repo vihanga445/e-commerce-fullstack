@@ -1,1 +1,18 @@
-<p>product works!</p>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" routerLink="/product">GadgetShop</a>
+    <div class="d-flex align-items-center">
+      <a
+        routerLink="/cart"
+        class="btn btn-outline-light me-2 position-relative"
+      >
+        Cart
+      </a>
+      <a routerLink="/auth/login" class="btn btn-primary">Login</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container my-4">
+  <router-outlet></router-outlet>
+</div>

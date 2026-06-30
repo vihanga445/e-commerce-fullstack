@@ -3,19 +3,25 @@ import { RouterModule, Routes } from '@angular/router';
 
 const routes: Routes = [
   {
-    path: 'product',
+    path: '',
+    redirectTo: 'auth',
+    pathMatch: 'full',
+  },
+  {
+    path: 'auth',
     loadChildren: () =>
-      import('./features/product/product.module').then((m) => m.ProductModule),
+      import('./features/auth/auth.module').then((m) => m.AuthModule),
   },
   {
     path: 'cart',
     loadChildren: () =>
       import('./features/cart/cart.module').then((m) => m.CartModule),
   },
+
   {
-    path: 'auth',
+    path: 'product',
     loadChildren: () =>
-      import('./features/auth/auth.module').then((m) => m.AuthModule),
+      import('./features/product/product.module').then((m) => m.ProductModule),
   },
 ];
 

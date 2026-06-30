@@ -40,6 +40,11 @@ public class CartService {
         Product product = productRepository.findById(productId)
                 .orElseThrow(ProductNotFoundException::new);
 
+        if(product.getStock()<=0){
+            throw new RuntimeException("Product is out of stock!");
+        }
+
+
         Optional<CartItem> existing = cart.getItems().stream()
                 .filter(i -> i.getProductId().equals(productId))
                 .findFirst();
@@ -59,6 +64,9 @@ public class CartService {
             );
             cart.getItems().add(newItem);
         }
+
+        product.setStock(product.getStock()-1);
+        productRepository.save(product);
 
         updateCartTotal(cart);
         cartRepository.save(cart);
